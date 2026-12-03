@@ -1,8 +1,7 @@
 name: Run Journey Tests on GitHub
 
 permissions:
-  checks: write
-  pull-requests: write
+  contents: read
 
 on:
   workflow_dispatch:
@@ -11,5 +10,8 @@ jobs:
   build:
     name: Run Journey Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: DEFRA/cdp-node-journey-test-suite-template/run-journey-tests@main
