@@ -14,4 +14,4 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: DEFRA/cdp-node-journey-test-suite-template/run-journey-tests@main
+      - uses: ./run-journey-tests

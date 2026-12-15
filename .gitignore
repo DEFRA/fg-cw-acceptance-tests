@@ -8,8 +8,6 @@ npm-debug.log
 coverage
 .cache
 .png
-allure-report/
-allure-results/
 .env
 FAILED
 compare/
@@ -19,3 +17,4 @@ reports/
 reports/accessibility-report.html
 browserstack.err
 reports/
+test-results/*

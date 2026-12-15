@@ -1,6 +1,6 @@
 fg-cw-acceptance-tests
 
-The template to create a service that runs WDIO tests against an environment.
+Acceptance tests for the Caseworking and grants services, run with Playwright Test.
 
 - [Local](#local)
   - [Requirements](#requirements)
@@ -19,7 +19,7 @@ The template to create a service that runs WDIO tests against an environment.
 
 #### Node.js
 
-Please install [Node.js](http://nodejs.org/) `>= v20` and [npm](https://nodejs.org/) `>= v9`. You will find it
+Please install [Node.js](http://nodejs.org/) `>= v22.13.1` and [npm](https://nodejs.org/) `>= v9`. You will find it
 easier to use the Node Version Manager [nvm](https://github.com/creationix/nvm)
 
 To use the correct version of Node.js for this application, via nvm:
@@ -38,17 +38,23 @@ npm install
 
 ### Running local tests
 
-Start application you are testing on the url specified in `baseUrl` [wdio.local.conf.js](wdio.local.conf.js)
+Start the application you are testing, then run the Playwright suite:
 
 ```bash
-npm run test:local
+npm test
 ```
 
-### Debugging local tests
+To open Playwright's interactive test runner while debugging:
 
 ```bash
 npm run test:local:debug
 ```
+
+Set `ENVIRONMENT` to select the CDP environment (`dev` is the default), or set
+`CASEWORKING_URL`, `GRANTS_UI_URL`, or `GAS_API_URL` to override service URLs.
+API-backed tests require `GAS_KEY`; authenticated journeys use the existing
+Entra ID and Grants credentials. Playwright reads settings from the shell or
+the repository `.env` file.
 
 ## Production
 
@@ -79,18 +85,12 @@ Steps:
 
 1. Edit the compose.yml to include your services.
 2. Modify the scripts in docker/scripts to pre-populate the database, if required and create any localstack resources.
-3. Test the setup locally with `docker compose up` and `npm run test:github`
+3. Test the setup locally with `docker compose up` and `npm test`
 4. Set up the workflow trigger in `.github/workflows/journey-tests`.
 
 By default, the provided workflow will run when triggered manually from GitHub or when triggered by another workflow.
 
 If you want to use the repository exclusively for running docker composed based test suites consider displaying the publish.yml workflow.
-
-## BrowserStack
-
-Two wdio configuration files are provided to help run the tests using BrowserStack in both a GitHub workflow (`wdio.github.browserstack.conf.js`) and from the CDP Portal (`wdio.browserstack.conf.js`).
-They can be run from npm using the `npm run test:browserstack` (for running via portal) and `npm run test:github:browserstack` (from GitHib runner).
-See the CDP Documentation for more details.
 
 ## Licence
 

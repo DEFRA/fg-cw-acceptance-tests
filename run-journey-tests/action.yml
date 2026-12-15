@@ -1,30 +1,35 @@
-name: Run Journey Tests on GitHub
+name: Run Playwright Journey Tests
+description: Run this repository's Playwright suite with its Docker Compose dependencies.
 
 inputs:
   example-node-backend:
+    description: Optional example backend image tag.
     required: false
-    type: string
   example-node-frontend:
+    description: Optional example frontend image tag.
     required: false
-    type: string
 
 runs:
   using: 'composite'
   steps:
     - uses: actions/checkout@v4
+
+    - uses: actions/setup-node@v4
       with:
-        repository: DEFRA/cdp-node-journey-test-suite-template
+        node-version-file: .nvmrc
+        cache: npm
+
+    - name: Install dependencies
+      run: npm ci
+      shell: bash
+
+    - name: Install Playwright Chromium
+      run: npx playwright install --with-deps chromium
+      shell: bash
 
     - name: Docker Login
       uses: DEFRA/cdp-build-action/docker-login@main
 
-    - uses: actions/setup-node@v4
-      with:
-        node-version: 20
-        cache: npm
-    - name: Setup the tests
-      run: npm i
-      shell: bash
     - name: Start docker compose
       shell: bash
       run: |
@@ -34,7 +39,7 @@ runs:
     - name: Run the tests
       shell: bash
       run: |
-        npm run test:github
+        npm test
         npm run report
     - name: debug
       if: always()
@@ -42,12 +47,12 @@ runs:
         docker compose logs > logs.txt
         docker ps
       shell: bash
-    - name: Upload allure report
+    - name: Upload Playwright report
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: allure-report
-        path: ./allure-report
+        name: playwright-report
+        path: ./reports/playwright
     - name: Upload docker compose logs
       if: always()
       uses: actions/upload-artifact@v4

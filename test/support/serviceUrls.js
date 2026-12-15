@@ -3,6 +3,11 @@ function getEnvironment() {
 }
 
 export function getCaseworkingUrl() {
+  if (process.env.CASEWORKING_URL) {
+    const url = process.env.CASEWORKING_URL.replace(/\/+$/, '')
+    return url.endsWith('/cases') ? url : `${url}/cases`
+  }
+
   const environment = getEnvironment()
 
   if (environment === 'localhost') {
@@ -13,21 +18,22 @@ export function getCaseworkingUrl() {
 }
 
 export function getGrantsUrl() {
-  const environment = getEnvironment()
-
-  if (environment === 'localhost') {
-    return 'http://localhost:3000/start'
-  }
-
-  return `https://grants-ui.${environment}.cdp-int.defra.cloud/pigs-might-fly/start`
+  return `${getGrantsBaseUrl()}/pigs-might-fly/start`
 }
 
 export function getAgreementUrl() {
-  const environment = getEnvironment()
+  return `${getGrantsBaseUrl()}/agreement`
+}
 
-  if (environment === 'localhost') {
-    return 'http://localhost:3000/start'
+function getGrantsBaseUrl() {
+  if (process.env.GRANTS_UI_URL) {
+    return process.env.GRANTS_UI_URL.replace(/\/+$/, '')
   }
 
-  return `https://grants-ui.${environment}.cdp-int.defra.cloud/agreement`
+  const environment = getEnvironment()
+  if (environment === 'localhost') {
+    return 'http://localhost:3000'
+  }
+
+  return `https://grants-ui.${environment}.cdp-int.defra.cloud`
 }

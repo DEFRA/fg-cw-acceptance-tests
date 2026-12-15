@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
+      - run: npm test -- --list
 
 # Uncomment this to run the tests in your test suite
 #  tests:

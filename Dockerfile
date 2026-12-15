@@ -1,17 +1,21 @@
-FROM node:22.13.1-alpine
+FROM node:22.13.1-bookworm-slim
 
 ENV TZ="Europe/London"
 
 USER root
 
-RUN apk add --no-cache \
-    openjdk17-jre-headless \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openjdk-17-jre-headless \
     curl \
-    aws-cli
+    awscli \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
+COPY package*.json ./
+RUN npm ci
+RUN npx playwright install --with-deps chromium
+
 COPY . .
-RUN npm install
 
 ENTRYPOINT [ "./entrypoint.sh" ]
