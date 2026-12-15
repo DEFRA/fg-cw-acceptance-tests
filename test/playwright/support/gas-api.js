@@ -151,13 +151,10 @@ export async function expectGrantStatus(
   timeout = 60000
 ) {
   await expect
-    .poll(
-      () => getGrantStatus(request, grantCode, clientRef),
-      {
-        timeout,
-        intervals: [3000],
-        message: `Grant ${grantCode} status did not match for ${clientRef}`
-      }
-    )
+    .poll(() => getGrantStatus(request, grantCode, clientRef), {
+      timeout,
+      intervals: [3000],
+      message: `Grant ${grantCode} status did not match for ${clientRef}`
+    })
     .toMatchObject({ ...expected, clientRef })
 }
